@@ -36,7 +36,7 @@ to an unofficial Google Translate endpoint and can be disabled in the settings.
 | Component | When MovieTV uses it | Installation |
 | --- | --- | --- |
 | Beautiful Soup 4 | Required to read provider pages | Kodi installs the module from its official repository when needed. [Kodi add-on page](https://kodi.tv/addons/omega/script.module.beautifulsoup4/) |
-| ResolveURL | Optional for supported external video hosts | Use **Install or enable ResolveURL** in MovieTV, or get the ZIP from the [official ResolveURL repository](https://github.com/Gujal00/smrzips). Kodi resolves the required modules `six`, `kodi-six` and `pyqrcode` from enabled repositories. |
+| ResolveURL | Optional for supported external video hosts | Use **Install or enable ResolveURL** in MovieTV, or install [ResolveURL 5.1.214](script.module.resolveurl-5.1.214.zip) manually. This ZIP matches the [upstream release](https://github.com/Gujal00/smrzips/blob/master/zips/script.module.resolveurl/script.module.resolveurl-5.1.214.zip). [Source code](https://github.com/Gujal00/ResolveURL), [GPL v2](licenses/ResolveURL-GPL-2.0.txt) and [GPL v3](licenses/ResolveURL-GPL-3.0.txt). Kodi resolves the required modules `six`, `kodi-six` and `pyqrcode` from enabled repositories. |
 | InputStream Adaptive | Bilibili streams with separate video and audio outside LG webOS | Install from the Kodi repository when MovieTV prompts. Kodi selects the compatible build for the device. [Official project](https://github.com/xbmc/inputstream.adaptive) |
 | yt-dlp | Bilibili playback outside LG webOS | Install the external executable and make it available on Kodi's `PATH`. [Official installation guide](https://github.com/yt-dlp/yt-dlp#installation) |
 

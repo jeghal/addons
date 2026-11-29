@@ -11,6 +11,8 @@ Small download repository for personal Kodi add-ons and skins.
 | MySkin IPTV v26 Lite (`skin.myskin`) | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyCinema (`plugin.video.mycinema`) | 1.0.0 | [`plugin.video.mycinema.zip`](plugin.video.mycinema.zip) | `8d923683...` |
 | MyOpenSubtitles (`service.subtitles.myopensubtitles`) | 1.2.0 | [`service.subtitles.myopensubtitles.zip`](service.subtitles.myopensubtitles.zip) | `c54e9ba4...` |
+| MovieTV (`plugin.video.movietv`) | 0.4.24 | [`plugin.video.movietv-0.4.24.zip`](plugin.video.movietv-0.4.24.zip) | `0dbbc292...` |
+| MovieTV (permalink) | 0.4.24 | [`plugin.video.movietv.zip`](plugin.video.movietv.zip) | `0dbbc292...` |
 | vStream Repository (`repository.vstream`) | 0.0.6 | [`repository.vstream-0.0.6.zip`](repository.vstream-0.0.6.zip) | `4339c88c...` |
 
 `plugin.video.my.xtream.zip` always points to the current Codes IPTV package.
@@ -28,6 +30,17 @@ Versioned packages remain available for rollback.
 Codes IPTV requires Kodi with Python 3 support (Kodi 19 Matrix or newer). If the provider URL uses plain HTTP,
 account credentials are not encrypted in transit. The optional external Arabic translation sends content descriptions
 to an unofficial Google Translate endpoint and can be disabled in the settings.
+
+## MovieTV dependencies
+
+| Component | When MovieTV uses it | Installation |
+| --- | --- | --- |
+| Beautiful Soup 4 | Required to read provider pages | Kodi installs the module from its official repository when needed. [Kodi add-on page](https://kodi.tv/addons/omega/script.module.beautifulsoup4/) |
+| ResolveURL | Optional for supported external video hosts | Use **Install or enable ResolveURL** in MovieTV, or get the ZIP from the [official ResolveURL repository](https://github.com/Gujal00/smrzips). Kodi resolves the required modules `six`, `kodi-six` and `pyqrcode` from enabled repositories. |
+| InputStream Adaptive | Bilibili streams with separate video and audio outside LG webOS | Install from the Kodi repository when MovieTV prompts. Kodi selects the compatible build for the device. [Official project](https://github.com/xbmc/inputstream.adaptive) |
+| yt-dlp | Bilibili playback outside LG webOS | Install the external executable and make it available on Kodi's `PATH`. [Official installation guide](https://github.com/yt-dlp/yt-dlp#installation) |
+
+MovieTV uses Kodi's built-in Python 3 support. On LG webOS, the Bilibili playback path uses the provider's direct MP4 when available.
 
 ## Integrity verification
 

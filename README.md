@@ -11,8 +11,9 @@ Small download repository for personal Kodi add-ons and skins.
 | MySkin IPTV v26 Lite (`skin.myskin`) | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyCinema (`plugin.video.mycinema`) | 1.0.0 | [`plugin.video.mycinema.zip`](plugin.video.mycinema.zip) | `8d923683...` |
 | MyOpenSubtitles (`service.subtitles.myopensubtitles`) | 1.2.0 | [`service.subtitles.myopensubtitles.zip`](service.subtitles.myopensubtitles.zip) | `c54e9ba4...` |
-| MovieTV (`plugin.video.movietv`) | 0.4.29 | [`plugin.video.movietv-0.4.29.zip`](plugin.video.movietv-0.4.29.zip) | `5ca98152...` |
-| MovieTV (permalink) | 0.4.29 | [`plugin.video.movietv.zip`](plugin.video.movietv.zip) | `5ca98152...` |
+| MovieTV (`plugin.video.movietv`) | 0.4.32 | [`plugin.video.movietv-0.4.32.zip`](plugin.video.movietv-0.4.32.zip) | `137c34c5...` |
+| MovieTV (permalink) | 0.4.32 | [`plugin.video.movietv.zip`](plugin.video.movietv.zip) | `137c34c5...` |
+| ResolveURL upstream repository for MovieTV | 1.0.0 | [`repository.movietv.resolveurl-1.0.0.zip`](repository.movietv.resolveurl-1.0.0.zip) | `8de03d95...` |
 | vStream Repository (`repository.vstream`) | 0.0.6 | [`repository.vstream-0.0.6.zip`](repository.vstream-0.0.6.zip) | `4339c88c...` |
 
 `plugin.video.my.xtream.zip` always points to the current Codes IPTV package.
@@ -41,6 +42,8 @@ to an unofficial Google Translate endpoint and can be disabled in the settings.
 | yt-dlp | Bilibili playback outside LG webOS | Install the external executable and make it available on Kodi's `PATH`. [Official installation guide](https://github.com/yt-dlp/yt-dlp#installation) |
 
 MovieTV uses Kodi's built-in Python 3 support. On LG webOS, the Bilibili playback path uses the provider's direct MP4 when available.
+
+Install the optional [ResolveURL repository ZIP](repository.movietv.resolveurl-1.0.0.zip) to let Kodi read the official upstream ResolveURL index.
 
 ## Integrity verification
 

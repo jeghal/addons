@@ -1,4 +1,4 @@
-# Jeghal Kodi Add-ons
+﻿# Jeghal Kodi Add-ons
 
 Small download repository for personal Kodi add-ons and skins.
 
@@ -8,7 +8,6 @@ Small download repository for personal Kodi add-ons and skins.
 | --- | --- | --- | --- |
 | MovieTV | 0.4.51 | [`plugin.video.movietv-0.4.51.zip`](addons/plugin.video.movietv-0.4.51.zip) | `e831f50f...` |
 | Codes IPTV | 3.0.3 | [`plugin.video.my.xtream-3.0.3.zip`](addons/plugin.video.my.xtream-3.0.3.zip) | `13a6649a...` |
-| MyCinema | 1.0.0 | [`plugin.video.mycinema-1.0.0.zip`](addons/plugin.video.mycinema-1.0.0.zip) | `8d923683...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
 | ResolveURL | 5.1.214 | [`script.module.resolveurl-5.1.214.zip`](modules/script.module.resolveurl-5.1.214.zip) | `57134207...` |
@@ -89,10 +88,6 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - French home labels, short shortcuts, larger history posters, fixed cyan focus and separate confirmed history-clear button. Categories sit below the clock; sidebar geometry unchanged. Same package name and version.
 - Kodi add-on ID: `skin.myskin`.
 
-### MyCinema 1.0.0
-
-- Kodi add-on ID: `plugin.video.mycinema`.
-
 ### MyOpenSubtitles 1.2.0 — revised 2026-11-05
 
 - Expired OpenSubtitles sessions renew once on HTTP 401, with a bounded retry.
@@ -103,3 +98,4 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - Kodi requests always finish, including failed downloads and cancelled selection.
 - Automated tests: 42 passed. Two live search checks succeeded; download/login renewal tested offline.
 - Same version and package names; clean Python 3 ZIP without compiled bytecode.
+

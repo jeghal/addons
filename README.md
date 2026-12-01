@@ -10,11 +10,10 @@ Small download repository for personal Kodi add-ons and skins.
 | Codes IPTV | 3.0.3 | [`plugin.video.my.xtream-3.0.3.zip`](addons/plugin.video.my.xtream-3.0.3.zip) | `13a6649a...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
-| ResolveURL | 5.1.214 | [`script.module.resolveurl-5.1.214.zip`](modules/script.module.resolveurl-5.1.214.zip) | `57134207...` |
 | Dépôt ResolveURL pour MovieTV | 1.0.0 | [`repository.movietv.resolveurl-1.0.0.zip`](repositories/repository.movietv.resolveurl-1.0.0.zip) | `8de03d95...` |
 | Repository vStream | 0.0.6 | [`repository.vstream-0.0.6.zip`](repositories/repository.vstream-0.0.6.zip) | `4339c88c...` |
 
-Only the current listed version of each package is distributed. ZIP files are grouped in `addons/`, `skins/`, `subtitles/`, `modules/` and `repositories/`.
+Only the current listed version of each package is distributed. ZIP files are grouped in `addons/`, `skins/`, `subtitles/` and `repositories/`.
 
 ## Manual installation
 
@@ -36,7 +35,7 @@ For the TMDB guide in the public MovieTV package, enter a TMDB API Read Access T
 | Component | When MovieTV uses it | Installation |
 | --- | --- | --- |
 | Beautiful Soup 4 | Required to read provider pages | Kodi installs the module from its official repository when needed. [Kodi add-on page](https://kodi.tv/addons/omega/script.module.beautifulsoup4/) |
-| ResolveURL | Optional for supported external video hosts | Use **Install or enable ResolveURL** in MovieTV, or install [ResolveURL 5.1.214](modules/script.module.resolveurl-5.1.214.zip) manually. This ZIP matches the [upstream release](https://github.com/Gujal00/smrzips/blob/master/zips/script.module.resolveurl/script.module.resolveurl-5.1.214.zip). [Source code](https://github.com/Gujal00/ResolveURL), [GPL v2](licenses/ResolveURL-GPL-2.0.txt) and [GPL v3](licenses/ResolveURL-GPL-3.0.txt). Kodi resolves the required modules `six`, `kodi-six` and `pyqrcode` from enabled repositories. |
+| ResolveURL | Optional for supported external video hosts | Use **Install or enable ResolveURL** in MovieTV, or install the [ResolveURL repository ZIP](repositories/repository.movietv.resolveurl-1.0.0.zip) and install ResolveURL from that repository in Kodi. [Source code](https://github.com/Gujal00/ResolveURL), [GPL v2](licenses/ResolveURL-GPL-2.0.txt) and [GPL v3](licenses/ResolveURL-GPL-3.0.txt). Kodi resolves the required modules `six`, `kodi-six` and `pyqrcode` from enabled repositories. |
 | InputStream Adaptive | Bilibili streams with separate video and audio outside LG webOS | Install from the Kodi repository when MovieTV prompts. Kodi selects the compatible build for the device. [Official project](https://github.com/xbmc/inputstream.adaptive) |
 | yt-dlp | Bilibili playback outside LG webOS | Install the external executable and make it available on Kodi's `PATH`. [Official installation guide](https://github.com/yt-dlp/yt-dlp#installation) |
 

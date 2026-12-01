@@ -1,6 +1,5 @@
 e831f50fd54702d6159da4f3117ff1049ffb9b3cee26d7cb55050b5bdeaec096  addons/plugin.video.movietv-0.4.51.zip
 13a6649a6d74a7dd16bcf0cd7fe04c9c36db6d1ca863ce83cf3a68e8383d6f2c  addons/plugin.video.my.xtream-3.0.3.zip
-571342076c9b373785f4471b1c6263f50c4f3e8799d8522f5f64853f6b98e9ab  modules/script.module.resolveurl-5.1.214.zip
 8de03d95fc8891fae29408013f2f391e71320e1d2d86cbde42f54af888c63af9  repositories/repository.movietv.resolveurl-1.0.0.zip
 4339c88ccb5791b411e0be4a5947072c9dba109084e51fe40afc1a14f34cd7a6  repositories/repository.vstream-0.0.6.zip
 e2c86230953f26db48b72140100043f6c27b78603b77388ad272e8138ede3b94  skins/MySkin_IPTV_v26_Lite.zip

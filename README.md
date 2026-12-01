@@ -11,8 +11,8 @@ Small download repository for personal Kodi add-ons and skins.
 | MySkin IPTV v26 Lite (`skin.myskin`) | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyCinema (`plugin.video.mycinema`) | 1.0.0 | [`plugin.video.mycinema.zip`](plugin.video.mycinema.zip) | `8d923683...` |
 | MyOpenSubtitles (`service.subtitles.myopensubtitles`) | 1.2.0 | [`service.subtitles.myopensubtitles.zip`](service.subtitles.myopensubtitles.zip) | `c54e9ba4...` |
-| MovieTV (`plugin.video.movietv`) | 0.4.32 | [`plugin.video.movietv-0.4.32.zip`](plugin.video.movietv-0.4.32.zip) | `137c34c5...` |
-| MovieTV (permalink) | 0.4.32 | [`plugin.video.movietv.zip`](plugin.video.movietv.zip) | `137c34c5...` |
+| MovieTV (`plugin.video.movietv`) | 0.4.47 | [`plugin.video.movietv-0.4.47.zip`](plugin.video.movietv-0.4.47.zip) | `3009bc77...` |
+| MovieTV (permalink) | 0.4.47 | [`plugin.video.movietv.zip`](plugin.video.movietv.zip) | `3009bc77...` |
 | ResolveURL upstream repository for MovieTV | 1.0.0 | [`repository.movietv.resolveurl-1.0.0.zip`](repository.movietv.resolveurl-1.0.0.zip) | `8de03d95...` |
 | vStream Repository (`repository.vstream`) | 0.0.6 | [`repository.vstream-0.0.6.zip`](repository.vstream-0.0.6.zip) | `4339c88c...` |
 
@@ -33,6 +33,8 @@ account credentials are not encrypted in transit. The optional external Arabic t
 to an unofficial Google Translate endpoint and can be disabled in the settings.
 
 ## MovieTV dependencies
+
+For the TMDB guide in the public MovieTV package, enter a TMDB API Read Access Token in MovieTV settings.
 
 | Component | When MovieTV uses it | Installation |
 | --- | --- | --- |

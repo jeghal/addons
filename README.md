@@ -6,7 +6,7 @@ Small download repository for personal Kodi add-ons and skins.
 
 | Add-on | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
-| MovieTV | 0.4.51 | [`plugin.video.movietv-0.4.51.zip`](addons/plugin.video.movietv-0.4.51.zip) | `e831f50f...` |
+| MovieTV | 0.4.51 | [`plugin.video.movietv-0.4.51.zip`](addons/plugin.video.movietv-0.4.51.zip) | `ea3f48a3...` |
 | Codes IPTV | 3.0.3 | [`plugin.video.my.xtream-3.0.3.zip`](addons/plugin.video.my.xtream-3.0.3.zip) | `13a6649a...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
@@ -31,7 +31,7 @@ to an unofficial Google Translate endpoint and can be disabled in the settings.
 
 ## MovieTV dependencies
 
-For the TMDB guide in the public MovieTV package, enter a TMDB API Read Access Token in MovieTV settings.
+MovieTV includes a TMDB API Read Access Token. You can set your own token in MovieTV settings.
 
 | Component | When MovieTV uses it | Installation |
 | --- | --- | --- |

@@ -1,4 +1,4 @@
-e831f50fd54702d6159da4f3117ff1049ffb9b3cee26d7cb55050b5bdeaec096  addons/plugin.video.movietv-0.4.51.zip
+ea3f48a32bba168bf68f1e5aea5dedb83f82f7e214aaf7d437652bf8b27db06c  addons/plugin.video.movietv-0.4.51.zip
 13a6649a6d74a7dd16bcf0cd7fe04c9c36db6d1ca863ce83cf3a68e8383d6f2c  addons/plugin.video.my.xtream-3.0.3.zip
 571342076c9b373785f4471b1c6263f50c4f3e8799d8522f5f64853f6b98e9ab  modules/script.module.resolveurl-5.1.214.zip
 8de03d95fc8891fae29408013f2f391e71320e1d2d86cbde42f54af888c63af9  repositories/repository.movietv.resolveurl-1.0.0.zip

@@ -6,7 +6,7 @@ Small download repository for personal Kodi add-ons and skins.
 
 | Add-on | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
-| MovieTV | 0.4.51 | [`plugin.video.movietv-0.4.51.zip`](addons/plugin.video.movietv-0.4.51.zip) | `ea3f48a3...` |
+| MovieTV | 0.4.53 | [`plugin.video.movietv-0.4.53.zip`](addons/plugin.video.movietv-0.4.53.zip) | `670de28e...` |
 | Codes IPTV | 3.0.5 | [`plugin.video.my.xtream-3.0.5.zip`](addons/plugin.video.my.xtream-3.0.5.zip) | `a81fef54...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
@@ -64,7 +64,7 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 
 ## Current releases
 
-### MovieTV 0.4.51
+### MovieTV 0.4.53
 
 - Current versioned package.
 

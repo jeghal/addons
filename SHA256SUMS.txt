@@ -7,3 +7,4 @@ a81fef549a8d44b6433a5d34af9765a7038bcddead3b925b07e4935bfd9bf5ba  addons/plugin.
 e2c86230953f26db48b72140100043f6c27b78603b77388ad272e8138ede3b94  skins/MySkin_IPTV_v26_Lite.zip
 c54e9ba45697d335b7c2463b391c58285839915c6ccc858f95501bd984fd9ac9  subtitles/service.subtitles.myopensubtitles-1.2.0.zip
 ca6cf99922024a50926f66d2548eba9375309b817089aaa6952f72d26c3d8494  addons/plugin.video.movietv-0.4.52.zip
+670de28e4c00151e639a2a8e850456195f1ff2dc712f3fb843ad4a58193bb673  addons/plugin.video.movietv-0.4.53.zip

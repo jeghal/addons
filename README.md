@@ -14,7 +14,7 @@ Small download repository for personal Kodi add-ons and skins.
 | Dépôt ResolveURL pour MovieTV | 1.0.0 | [`repository.movietv.resolveurl-1.0.0.zip`](repositories/repository.movietv.resolveurl-1.0.0.zip) | `8de03d95...` |
 | Repository vStream | 0.0.6 | [`repository.vstream-0.0.6.zip`](repositories/repository.vstream-0.0.6.zip) | `4339c88c...` |
 
-Only the current listed version of each package is distributed. ZIP files are grouped in `addons/`, `skins/`, `subtitles/`, `modules/` and `repositories/`.
+The download pages list the current version. Older versioned ZIPs remain in the repository for rollback and may still be available by direct link. SHA-256 hashes for all retained packages are listed below. ZIP files are grouped in `addons/`, `skins/`, `subtitles/`, `modules/` and `repositories/`.
 
 ## Manual installation
 
@@ -68,7 +68,11 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 
 - Current versioned package.
 
-### Codes IPTV 3.0.3 — 2026-11-05
+### Codes IPTV 3.0.5 — 2026-12-03
+
+- Current package. TMDb browsing and provider search are aligned with the MovieTV guide.
+
+### Codes IPTV 3.0.3 — historical notes (2026-11-05)
 
 - Ma sélection: public TMDb list with movies and series, loaded on demand.
 - French interface and stock Kodi icons for the main menu.

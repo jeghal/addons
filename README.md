@@ -25,6 +25,13 @@ The download pages list the current version. Older versioned ZIPs remain in the 
 5. For MyOpenSubtitles, configure your OpenSubtitles.com credentials or SubDL token.
 6. For MySkin IPTV, select the skin when Kodi prompts you after installation.
 
+### Install MySkin from GitHub in Kodi
+
+1. Open **Install from zip file** and select `repositories/repository.jeghal.myskin-1.0.0.zip` from the GitHub Pages source. You can also download the [MySkin repository ZIP](repositories/repository.jeghal.myskin-1.0.0.zip) and select it locally.
+2. Open **Install from repository > Jeghal - MySkin > Look and feel > Skin > MySkin**. Kodi downloads the skin ZIP to its local package cache before unpacking it.
+
+Run `python tools/publish_myskin_repository.py` after updating the manual MySkin ZIP to refresh the versioned package and repository index.
+
 Codes IPTV requires Kodi with Python 3 support (Kodi 19 Matrix or newer). If the provider URL uses plain HTTP,
 account credentials are not encrypted in transit. The optional external Arabic translation sends content descriptions
 to an unofficial Google Translate endpoint and can be disabled in the settings.

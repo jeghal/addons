@@ -10,3 +10,4 @@ c54e9ba45697d335b7c2463b391c58285839915c6ccc858f95501bd984fd9ac9  subtitles/serv
 ca6cf99922024a50926f66d2548eba9375309b817089aaa6952f72d26c3d8494  addons/plugin.video.movietv-0.4.52.zip
 670de28e4c00151e639a2a8e850456195f1ff2dc712f3fb843ad4a58193bb673  addons/plugin.video.movietv-0.4.53.zip
 fc049dc5e0dc7b8b371c8ced2a3d87e972e1f9fcf843ca16de52f60dcea95e6d  addons/plugin.video.movietv-0.4.58.zip
+b307b21266dcb46fb01501a5f9f890c74b4058b66a3e92abc6e16d96a949937b  addons/plugin.video.movietv-0.4.59.zip

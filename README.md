@@ -6,7 +6,7 @@ Small download repository for personal Kodi add-ons and skins.
 
 | Add-on | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
-| MovieTV | 0.4.58 | [`plugin.video.movietv-0.4.58.zip`](addons/plugin.video.movietv-0.4.58.zip) | `fc049dc5...` |
+| MovieTV | 0.4.59 | [`plugin.video.movietv-0.4.59.zip`](addons/plugin.video.movietv-0.4.59.zip) | `b307b212...` |
 | Codes IPTV | 3.0.6 | [`plugin.video.my.xtream-3.0.6.zip`](addons/plugin.video.my.xtream-3.0.6.zip) | `4af7c595...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `96db93a2...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
@@ -31,7 +31,7 @@ to an unofficial Google Translate endpoint and can be disabled in the settings.
 
 ## MovieTV dependencies
 
-Set your TMDB API Read Access Token in MovieTV settings to use the TMDB guide.
+MovieTV includes a read-only token for the TMDB guide. You can use your own TMDB API Read Access Token in MovieTV settings.
 
 | Component | When MovieTV uses it | Installation |
 | --- | --- | --- |
@@ -64,8 +64,9 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 
 ## Current releases
 
-### MovieTV 0.4.58 — 2026-12-04
+### MovieTV 0.4.59 — 2026-12-04
 
+- The public ZIP includes the TMDB read-only token.
 - Provider checks distinguish possible domain changes, network errors, access limits, and unreadable pages.
 - Laroza verifies and remembers permanent domain changes. Saved links keep working across verified changes.
 - The RoyalDrama status displays HTTP 403 before the note about recent items.

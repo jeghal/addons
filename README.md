@@ -6,9 +6,9 @@ Small download repository for personal Kodi add-ons and skins.
 
 | Add-on | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
-| MovieTV | 0.4.53 | [`plugin.video.movietv-0.4.53.zip`](addons/plugin.video.movietv-0.4.53.zip) | `670de28e...` |
-| Codes IPTV | 3.0.5 | [`plugin.video.my.xtream-3.0.5.zip`](addons/plugin.video.my.xtream-3.0.5.zip) | `a81fef54...` |
-| MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `e2c86230...` |
+| MovieTV | 0.4.58 | [`plugin.video.movietv-0.4.58.zip`](addons/plugin.video.movietv-0.4.58.zip) | `fc049dc5...` |
+| Codes IPTV | 3.0.6 | [`plugin.video.my.xtream-3.0.6.zip`](addons/plugin.video.my.xtream-3.0.6.zip) | `4af7c595...` |
+| MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `96db93a2...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
 | ResolveURL | 5.1.214 | [`script.module.resolveurl-5.1.214.zip`](modules/script.module.resolveurl-5.1.214.zip) | `57134207...` |
 | Dépôt ResolveURL pour MovieTV | 1.0.0 | [`repository.movietv.resolveurl-1.0.0.zip`](repositories/repository.movietv.resolveurl-1.0.0.zip) | `8de03d95...` |
@@ -31,7 +31,7 @@ to an unofficial Google Translate endpoint and can be disabled in the settings.
 
 ## MovieTV dependencies
 
-MovieTV includes a TMDB API Read Access Token. You can set your own token in MovieTV settings.
+Set your TMDB API Read Access Token in MovieTV settings to use the TMDB guide.
 
 | Component | When MovieTV uses it | Installation |
 | --- | --- | --- |
@@ -64,13 +64,17 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 
 ## Current releases
 
-### MovieTV 0.4.53
+### MovieTV 0.4.58 — 2026-12-04
 
-- Current versioned package.
+- Provider checks distinguish possible domain changes, network errors, access limits, and unreadable pages.
+- Laroza verifies and remembers permanent domain changes. Saved links keep working across verified changes.
+- The RoyalDrama status displays HTTP 403 before the note about recent items.
 
-### Codes IPTV 3.0.5 — 2026-12-03
+### Codes IPTV 3.0.6 — 2026-12-04
 
-- Current package. TMDb browsing and provider search are aligned with the MovieTV guide.
+- Saves the previous video's resume position when switching titles.
+- Defaults to HTTPS for provider addresses entered without a scheme and warns when plain HTTP is used.
+- Rejects invalid catalog responses before caching and fixes next-episode playback for short credentials.
 
 ### Codes IPTV 3.0.3 — historical notes (2026-11-05)
 
@@ -80,10 +84,11 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - Original and French title matching, with cached TMDb names and deduplicated results.
 - Full-catalog warmup no longer starts automatically; search and manual refresh remain available.
 - Automated checks: 87 passed, 8 legacy comparisons skipped, no failures. User tested in Kodi.
-- Current versioned package.
+- Retained as a rollback package.
 
-### MySkin IPTV v26 Lite 4.0.0 — revised 2026-11-05
+### MySkin IPTV v26 Lite 4.0.0 — revised 2026-12-04
 
+- Extensions is first in the home sidebar.
 - Lightweight IPTV-oriented Kodi skin.
 - Two-column TV group grid with French names, category-count badges and static cyan focus.
 - Matching static cards for search and Guide cinéma (Explorer TMDb / Ma sélection); data loads only on click. Clicking Rechercher opens global IPTV search; Right opens the search cards.

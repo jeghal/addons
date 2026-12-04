@@ -1,2 +1,3 @@
 # Preserve the bytes referenced by the repository index checksum.
 skins/addons.xml text eol=lf
+kodi/addons.xml text eol=lf

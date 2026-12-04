@@ -6,10 +6,17 @@ b307b21266dcb46fb01501a5f9f890c74b4058b66a3e92abc6e16d96a949937b  addons/plugin.
 13a6649a6d74a7dd16bcf0cd7fe04c9c36db6d1ca863ce83cf3a68e8383d6f2c  addons/plugin.video.my.xtream-3.0.3.zip
 a81fef549a8d44b6433a5d34af9765a7038bcddead3b925b07e4935bfd9bf5ba  addons/plugin.video.my.xtream-3.0.5.zip
 4af7c595ddbf630eeaac02680ba5dfb0cbe0bf97b399ac6adf5a87b1f7319f9a  addons/plugin.video.my.xtream-3.0.6.zip
+b307b21266dcb46fb01501a5f9f890c74b4058b66a3e92abc6e16d96a949937b  kodi/plugin.video.movietv/plugin.video.movietv-0.4.59.zip
+4af7c595ddbf630eeaac02680ba5dfb0cbe0bf97b399ac6adf5a87b1f7319f9a  kodi/plugin.video.my.xtream/plugin.video.my.xtream-3.0.6.zip
+7d18f67e5d876856a4bfb2b03dff3cb3f238aa00bcebee86fb4f56a87f9256d8  kodi/repository.jeghal.myskin/repository.jeghal.myskin-1.1.0.zip
+c54e9ba45697d335b7c2463b391c58285839915c6ccc858f95501bd984fd9ac9  kodi/service.subtitles.myopensubtitles/service.subtitles.myopensubtitles-1.2.0.zip
+96db93a23332d9c34d8e75876fed2e3672a6ab523e65eed6de6a86a725cf4783  kodi/skin.myskin/skin.myskin-4.0.0.zip
 571342076c9b373785f4471b1c6263f50c4f3e8799d8522f5f64853f6b98e9ab  modules/script.module.resolveurl-5.1.214.zip
 fc6d0b9a1917ed2dd50928eb0b1582aaa824a4bac1ce85d1155c38f4ece26a86  repositories/repository.jeghal.myskin-1.0.0.zip
+7d18f67e5d876856a4bfb2b03dff3cb3f238aa00bcebee86fb4f56a87f9256d8  repositories/repository.jeghal.myskin-1.1.0.zip
 8de03d95fc8891fae29408013f2f391e71320e1d2d86cbde42f54af888c63af9  repositories/repository.movietv.resolveurl-1.0.0.zip
 4339c88ccb5791b411e0be4a5947072c9dba109084e51fe40afc1a14f34cd7a6  repositories/repository.vstream-0.0.6.zip
 96db93a23332d9c34d8e75876fed2e3672a6ab523e65eed6de6a86a725cf4783  skins/MySkin_IPTV_v26_Lite.zip
+7d18f67e5d876856a4bfb2b03dff3cb3f238aa00bcebee86fb4f56a87f9256d8  skins/repository.jeghal.myskin/repository.jeghal.myskin-1.1.0.zip
 96db93a23332d9c34d8e75876fed2e3672a6ab523e65eed6de6a86a725cf4783  skins/skin.myskin/skin.myskin-4.0.0.zip
 c54e9ba45697d335b7c2463b391c58285839915c6ccc858f95501bd984fd9ac9  subtitles/service.subtitles.myopensubtitles-1.2.0.zip

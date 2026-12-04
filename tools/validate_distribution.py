@@ -5,24 +5,13 @@ from __future__ import annotations
 import hashlib
 import re
 import xml.etree.ElementTree as ET
-from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from publish_myskin_repository import SKIN_ID, SKIN_ZIP
+from publish_jeghal_repository import CATALOGS, REPO_ID, REPO_ZIP, Hrefs, current_packages
 
 ROOT = Path(__file__).resolve().parents[1]
-PACKAGE_DIRS = ("addons", "skins", "subtitles", "modules", "repositories")
-
-
-class Hrefs(HTMLParser):
-    def __init__(self) -> None:
-        super().__init__()
-        self.values: list[str] = []
-
-    def handle_starttag(self, tag, attrs) -> None:
-        if tag == "a":
-            self.values.extend(value for name, value in attrs if name == "href" and value)
+PACKAGE_DIRS = ("addons", "skins", "subtitles", "modules", "repositories", "kodi")
 
 
 def local_target(page: Path, link: str) -> Path | None:
@@ -64,20 +53,28 @@ def main() -> int:
     for relative in sorted(packaged - entries.keys()):
         errors.append(f"package has no SHA-256 entry: {relative}")
 
-    skins = ROOT / "skins"
-    index = skins / "addons.xml"
-    index_checksum = skins / "addons.xml.sha256"
-    if not index.is_file() or not index_checksum.is_file():
-        errors.append("missing MySkin repository index or checksum")
-    elif hashlib.sha256(index.read_bytes()).hexdigest() != index_checksum.read_text(encoding="ascii").strip():
-        errors.append("MySkin repository index checksum mismatch")
-    else:
-        addon = ET.parse(index).find(f"addon[@id='{SKIN_ID}']")
-        version = addon.get("version") if addon is not None else None
-        package = f"skins/{SKIN_ID}/{SKIN_ID}-{version}.zip"
-        manual_checksum = entries.get(SKIN_ZIP.relative_to(ROOT).as_posix())
-        if not version or not manual_checksum or entries.get(package) != manual_checksum:
-            errors.append("MySkin repository index and manual ZIP differ. Run tools/publish_myskin_repository.py")
+    sources = current_packages()
+    sources[REPO_ID] = REPO_ZIP
+    for folder, ids in CATALOGS.items():
+        index = ROOT / folder / "addons.xml"
+        index_checksum = index.with_suffix(".xml.sha256")
+        if not index.is_file() or not index_checksum.is_file():
+            errors.append(f"missing repository index or checksum in {folder}/")
+            continue
+        if hashlib.sha256(index.read_bytes()).hexdigest() != index_checksum.read_text(encoding="ascii").strip():
+            errors.append(f"repository index checksum mismatch in {folder}/")
+            continue
+        addons = ET.parse(index).findall("addon")
+        if sorted(addon.get("id", "") for addon in addons) != sorted(ids):
+            errors.append(f"unexpected add-on list in {folder}/addons.xml")
+            continue
+        for addon in addons:
+            addon_id = addon.attrib["id"]
+            version = addon.get("version")
+            package = f"{folder}/{addon_id}/{addon_id}-{version}.zip"
+            source_checksum = entries.get(sources[addon_id].relative_to(ROOT).as_posix())
+            if not version or not source_checksum or entries.get(package) != source_checksum:
+                errors.append(f"{package} differs from the current ZIP. Run tools/publish_jeghal_repository.py")
 
     for relative in ("index.html", "addons/index.html"):
         page = ROOT / relative

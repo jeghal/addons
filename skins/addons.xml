@@ -1,5 +1,20 @@
 <?xml version='1.0' encoding='utf-8'?>
 <addons>
+    <addon id="repository.jeghal.myskin" name="Jeghal" version="1.1.0" provider-name="Jeghal">
+        <extension point="xbmc.addon.repository">
+            <dir>
+                <info>https://jeghal.github.io/addons/kodi/addons.xml</info>
+                <checksum>https://jeghal.github.io/addons/kodi/addons.xml.sha256</checksum>
+                <datadir zip="true">https://jeghal.github.io/addons/kodi/</datadir>
+            </dir>
+        </extension>
+        <extension point="xbmc.addon.metadata">
+            <summary lang="en_GB">Kodi add-ons by Jeghal</summary>
+            <summary lang="fr_FR">Extensions Kodi de Jeghal</summary>
+            <description lang="en_GB">Install MySkin, MovieTV, Codes IPTV and MyOpenSubtitles.</description>
+            <platform>all</platform>
+        </extension>
+    </addon>
     <addon id="skin.myskin" version="4.0.0" name="MySkin" provider-name="phil65, Ichabod Fletchman">
         <requires>
             <import addon="xbmc.gui" version="5.17.0" />

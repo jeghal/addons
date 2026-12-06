@@ -15,7 +15,7 @@ After changing the current manual ZIP linked in a category's `index.html`, run `
 
 | Add-on | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
-| MovieTV | 0.4.59 | [`plugin.video.movietv-0.4.59.zip`](addons/plugin.video.movietv-0.4.59.zip) | `b307b212...` |
+| MovieTV | 0.6.4 | [`plugin.video.movietv-0.6.4.zip`](addons/plugin.video.movietv-0.6.4.zip) | `e501b3a1...` |
 | Codes IPTV | 3.0.6 | [`plugin.video.my.xtream-3.0.6.zip`](addons/plugin.video.my.xtream-3.0.6.zip) | `4af7c595...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `96db93a2...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
@@ -73,7 +73,15 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 
 ## Current releases
 
-### MovieTV 0.4.59 — 2026-12-04
+### MovieTV 0.6.4
+
+- Reads up to four pages per configured discovery source, using its optional `next` field and detecting repeated pages.
+- Checks candidates' home pages if their recent catalog is missing or unreadable.
+- Distinguishes overall diagnostic timeouts from connection errors.
+- Drops authentication headers when the video probe changes origin and connects to a validated public address.
+- Serializes playback history changes so clearing the history remains effective during a concurrent save.
+
+### MovieTV 0.4.59 — historical notes (2026-12-04)
 
 - The public ZIP includes the TMDB read-only token.
 - Provider checks distinguish possible domain changes, network errors, access limits, and unreadable pages.

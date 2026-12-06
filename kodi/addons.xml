@@ -193,7 +193,7 @@
             <disclaimer lang="zh_TW">Estuary 是 Kodi 預設的佈景主題，移除它可能會造成問題</disclaimer>
         </extension>
     </addon>
-    <addon id="plugin.video.movietv" name="MovieTV" version="0.4.59" provider-name="Jeghal">
+    <addon id="plugin.video.movietv" name="MovieTV" version="0.6.4" provider-name="Jeghal">
         <requires>
             <import addon="xbmc.python" version="3.0.0" />
             <import addon="script.module.beautifulsoup4" version="4.9.3" />

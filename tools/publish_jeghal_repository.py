@@ -1,6 +1,7 @@
 """Build Jeghal's Kodi catalog from the current manual downloads."""
 
 import hashlib
+import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 BASE_URL = "https://jeghal.github.io/addons/"
 REPO_ID = "repository.jeghal.myskin"
 REPO_VERSION = "1.1.0"
+CURRENT_FILE = ROOT / "tools" / "current.json"
 REPO_ZIP = ROOT / "repositories" / f"{REPO_ID}-{REPO_VERSION}.zip"
 # Versioned packages kept per add-on (current one included), in addons/ and kodi/<id>/.
 KEEP_VERSIONS = 3
@@ -87,15 +89,18 @@ def prune_versions(folder, addon_id, keep, protected):
 
 
 def current_packages():
+    """Current ZIP per add-on, read from tools/current.json (no public listing pages)."""
+    data = json.loads(CURRENT_FILE.read_text(encoding="utf-8"))
     packages = {}
     for addon_id, (folder, pattern) in ADDON_DOWNLOADS.items():
-        directory = ROOT / folder
-        parser = Hrefs()
-        parser.feed((directory / "index.html").read_text(encoding="utf-8"))
-        names = {link for link in parser.values if PurePosixPath(link).name == link and PurePosixPath(link).match(pattern)}
-        if len(names) != 1:
-            raise ValueError(f"Expected one current ZIP for {addon_id} in {folder}/index.html")
-        packages[addon_id] = directory / names.pop()
+        relative = PurePosixPath(str(data.get(addon_id, "")))
+        if (len(relative.parts) != 2 or relative.parts[0] != folder
+                or not PurePosixPath(relative.name).match(pattern)):
+            raise ValueError(f"Expected one current ZIP for {addon_id} in tools/current.json ({folder}/{pattern})")
+        path = ROOT / folder / relative.name
+        if not path.is_file():
+            raise ValueError(f"Missing current ZIP for {addon_id}: {relative}")
+        packages[addon_id] = path
     return packages
 
 

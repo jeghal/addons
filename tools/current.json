@@ -1,0 +1,6 @@
+{
+  "skin.myskin": "skins/MySkin_IPTV_v26_Lite.zip",
+  "plugin.video.movietv": "addons/plugin.video.movietv-0.6.6.zip",
+  "plugin.video.my.xtream": "addons/plugin.video.my.xtream-3.0.7.zip",
+  "service.subtitles.myopensubtitles": "subtitles/service.subtitles.myopensubtitles-1.2.0.zip"
+}

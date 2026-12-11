@@ -76,14 +76,16 @@ def main() -> int:
             if not version or not source_checksum or entries.get(package) != source_checksum:
                 errors.append(f"{package} differs from the current ZIP. Run tools/publish_jeghal_repository.py")
 
-    for relative in ("index.html", "addons/index.html"):
-        page = ROOT / relative
+    # Public pages must not list packages: the repository is personal.
+    for page in ROOT.rglob("*.html"):
+        if ".git" in page.parts:
+            continue
         parser = Hrefs()
         parser.feed(page.read_text(encoding="utf-8"))
-        for link in parser.values:
-            target = local_target(page, link)
-            if target is not None and (ROOT.resolve() not in target.parents or not target.is_file()):
-                errors.append(f"broken ZIP link in {relative}: {link}")
+        if any(urlsplit(link).path.lower().endswith((".zip", ".xml")) for link in parser.values):
+            errors.append(f"public page links to packages: {page.relative_to(ROOT).as_posix()}")
+        if 'name="robots"' not in page.read_text(encoding="utf-8"):
+            errors.append(f"page without robots noindex: {page.relative_to(ROOT).as_posix()}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8-sig")
     for link in re.findall(r"\]\(([^)]+\.zip)(?:#[^)]*)?\)", readme):

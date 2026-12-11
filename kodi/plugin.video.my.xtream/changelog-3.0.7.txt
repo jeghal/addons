@@ -1,0 +1,137 @@
+3.0.7 (2026-12-11)
+- Fix the "Actualiser les catalogues" entry leaving Kodi waiting: the request is always closed.
+- Playback always answers Kodi's resolver, even after an unexpected error.
+- The next episode is looked up by the service when an episode ends, no longer before playback starts.
+- Series details are cached for 15 minutes (series page, seasons, next episode).
+- Resume points are saved every minute during playback; stopping after 92% counts as watched.
+- Empty listings now explain the provider error (timeout, refused account, network, invalid response) and are not cached.
+- Browser User-Agent for provider requests, configurable in the settings.
+- New setting: live format (ts or m3u8).
+- External Arabic translation is now off by default for new installations.
+- Provider name set to Jeghal; old history files with text resume values are handled.
+
+3.0.6 (2026-12-04)
+- Preserve the previous video's resume point when another playback is requested.
+- Keep malformed catalog responses out of the cache and report response read failures.
+- Default to HTTPS for server addresses without a scheme. Warn on explicit HTTP.
+- Fix next-episode playback for short account credentials and correct the fanart dimensions.
+
+3.0.5 (2026-12-03)
+- Fixed TMDb Explorer filters rejecting genre, year, country and genre/year submenus.
+
+3.0.4 (2026-12-03)
+- Aligned the TMDb browsing menus with MovieTV while keeping Xtream catalog search as the final lookup.
+- Added separate movie, series and person searches, plus popular people and filmography.
+- Added dynamic genre and country filters, year ranges, and current/upcoming TV sections.
+
+3.0.3 (2026-11-05)
+- Local history progress properties for MySkin; empty widgets no longer show popup notifications.
+- Added French group display names and category-count properties for the lightweight two-column MySkin TV grid.
+- Short home shortcuts and content-only history widgets; confirmed history clearing is available separately.
+- Removed automatic full-catalog warmup on main-menu and service startup.
+- Full catalogs still load for explicit search/recent requests and manual refresh.
+- On-demand French/original title matching with cached TMDb names and deduplicated local IPTV results.
+- Original/localized title search remains available when the French lookup fails.
+- Fixed TMDb/IPTV matching for delimited language tags and same-year localized subtitles (Ghosts 2021).
+- Distinguish release years in parentheses from numeric film titles.
+- French interface labels, settings and messages; metadata language unchanged.
+- Replaced main-menu image thumbnails with stock Kodi icons.
+- Added Ma sélection to the TMDb cinema guide (public list 8713197).
+- Movies and series, pagination, refresh on opening and marked offline cache.
+- IPTV matching occurs only when a title is selected; no background availability searches.
+
+3.0.1 (performance & metadata polish)
+- Immediate garbage collection in recent additions (VOD and Series) to free peak catalog memory on constrained devices (e.g. LG webOS).
+- Enriched VOD detail and Series views to show Director and Cast in descriptions without extra API overhead.
+- Option to hide original (French) plot when Arabic translation is available to reduce description length.
+- Auto-Resume playback option to resume automatically without prompt.
+- Registered native Kodi sort methods (Title A-Z, Year, Rating, Date Added) in movies, series, and channel lists.
+- Immediate return when an unknown route is resolved in app.py.
+- Added VPN recommendation hint in settings for unencrypted HTTP provider URLs.
+- Test runner scenario_runner.py supports relative paths automatically.
+
+Unreleased hardening
+- Watch-history and translation-cache writes now use crash-recoverable, token-owned
+  cross-process locks. Active owners refresh their lease; abandoned locks are reclaimed.
+- Catalog, pre-cache and TMDb request locks now use the same owner-aware heartbeat
+  mechanism, so an active slow request cannot be mistaken for an abandoned writer.
+- Cache clears advance a persistent generation marker. Category data fetched before a
+  clear can still be displayed for that request but cannot repopulate the cleared cache.
+- Xtream stream URL credentials are percent-encoded as independent path segments.
+- External Arabic translation remains enabled by default for compatibility, and its
+  setting states that descriptions are sent to Google. Users who explicitly disabled
+  it remain disabled. The endpoint is unofficial and compatibility is not guaranteed.
+  Translation responses are limited to 256 KiB.
+- Episode resume points retain the 500 most recently updated non-zero positions while
+  preserving the existing history.json object format.
+- Watch history is isolated per account. On upgrade, the legacy history.json is copied
+  once to the first active account and retained as a backup; later accounts start empty.
+  Password or trailing-slash changes retain the same account history. Structurally
+  invalid entries inside an otherwise valid history file are ignored.
+- Provider artwork now accepts only well-formed HTTP/HTTPS URLs.
+- Catalog pre-caching is owned by the long-lived Kodi service; plugin UI invocations
+  only signal refresh requests, avoiding short-lived daemon workers.
+- Development tests use relative paths/environment overrides and explicitly skip legacy
+  comparisons when XTREAM_OLD_ROOT is unavailable.
+
+3.0.0 (architecture release)
+- Restructured into layers: core (constants, settings, logger, context), routing (decorator router),
+  api (Xtream, TMDb), storage (cache, history, atomic writes), services (catalog, precache, translation),
+  domain (pure logic, no Kodi imports), ui (list items, dialogs, category browser), playback, views.
+- addon.py and service.py are now thin entry points.
+- Removed duplicated code: category browsing (live/vod/series), metadata helpers, search result rendering,
+  next-episode building, play-route validation (plugin and service shared one implementation).
+- Playback URLs, route names (mode=...), settings ids, cache keys/paths, history.json and translation cache formats are unchanged.
+- "meta" in playback URLs is now JSON; old str(dict) URLs (favourites, history) are still decoded.
+- Fix: live channel plot no longer shows "Numero: None" when the channel has no number.
+- Next-episode lookup from history now uses the same builder as the episode list (full metadata, proper titles for untitled episodes).
+- Fix: clear_history/remove_history accept only vod/series; a failed cache clear shows an error instead of crashing.
+- Fix: resume point tolerates a null value; missing account closes the empty directory cleanly.
+- Menu icons downscaled to 512px (webOS texture memory); package size reduced from 5.1 MB to about 2.3 MB.
+- Version-specific TMDb fallback token kept in core/constants.py; set your own token in settings.
+
+--- earlier versions ---
+My Xtream PERSONAL PRO 2.2.0
+- Optional background catalog precaching (enabled by default for compatibility).
+- Background cache errors are contained and logged without sensitive URLs.
+- Narrowed selected broad exception handlers in playback service.
+- Kept TMDb fallback token and all existing playback behavior to avoid breaking working setups; configure your own token for better control.
+- Version and metadata updated.
+- Static checks only: on-device Kodi/webOS validation is still required.
+
+My Xtream PERSONAL PRO 2.2.1 (OPT02)
+- Narrowed broad exception handling in catalog sorting and duration parsing.
+- Validate persisted translation cache entries and bound its loaded entry count to 1000.
+- Explicitly serialize translation cache mutations and writes under the existing re-entrant lock.
+- Preserved API routes, settings, playback behavior, images and account data.
+- Static and isolated utility tests; no actual Kodi/webOS playback test.
+
+My Xtream PERSONAL PRO 2.2.2 (OPT03)
+- Token-owned background precache lock prevents an old worker from deleting a replacement lock.
+- Validate stale job lock ownership and metadata before reclaiming it.
+- Preserve existing playback and UI paths.
+- Isolated concurrency checks; actual LG webOS tests still required.
+
+My Xtream PERSONAL PRO 2.2.3 (OPT04)
+- Normalize TMDb artwork cache keys and reject malformed catalog IDs before requests.
+- Enforce an upper bound on per-list cold poster lookups, including invalid caller inputs.
+- Keep valid cached posters available without additional network requests.
+- No change to playback routes or user settings; LG webOS field validation pending.
+
+2.2.4 OPT05: Harden incomplete lock-file writes for catalog and background jobs; flush/fsync job lock token; add offline cache regression tests. No UI or playback changes.
+
+2.2.5 OPT06: catalog lock write failure cleanup and graceful I/O fallback; regression tests.
+
+2.2.6: Cache corruption no longer deletes files during concurrent writes; safe temporary-file cleanup; standalone regression tests.
+
+2.3.0: Extracted pure search helpers into a dedicated module without changing search API; 8 isolated regression assertions; removed packaged pycache.
+
+2.3.1: Normalized catalog search (casefold, accents, Arabic diacritics); empty-query and limit validation; isolated regression tests.
+
+2.3.2: search_helpers now imports no Kodi-dependent utils; standalone search tests 14/14.
+
+2.3.3: Search helpers tolerate missing catalogs and malformed metadata; regression tests added.
+
+2.3.4: Extracted category grouping into Kodi-independent catalog_rules.py; kept catalog.group_categories public signature unchanged.
+
+2.3.6: Validate malformed category grouping rules, ignore empty and non-text match patterns, preserve valid rule precedence.

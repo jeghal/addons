@@ -217,7 +217,7 @@
             </assets>
         </extension>
     </addon>
-    <addon id="plugin.video.my.xtream" name="Codes IPTV" version="3.0.6" provider-name="Personal">
+    <addon id="plugin.video.my.xtream" name="Codes IPTV" version="3.0.7" provider-name="Jeghal">
         <requires>
             <import addon="xbmc.python" version="3.0.0" />
             <import addon="script.module.requests" version="2.25.0" />
@@ -230,7 +230,7 @@
             <summary lang="en_GB">Xtream Codes IPTV Client</summary>
             <description lang="en_GB">Watch Live TV, VOD, and Series from your Xtream Codes IPTV provider.</description>
             <platform>all</platform>
-            <news>3.0.6 : Reprise fiable lors d'un changement de vidéo, validation des catalogues et HTTPS par défaut.</news>
+            <news>3.0.7 : Lecture plus rapide des épisodes, sauvegarde régulière de la reprise, messages d'erreur clairs, format m3u8 pour le direct.</news>
             <assets>
                 <icon>icon.png</icon>
                 <fanart>fanart.jpg</fanart>

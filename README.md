@@ -16,7 +16,7 @@ After changing the current manual ZIP linked in a category's `index.html`, run `
 | Add-on | Version | Download | SHA-256 |
 | --- | --- | --- | --- |
 | MovieTV | 0.6.6 | [`plugin.video.movietv-0.6.6.zip`](addons/plugin.video.movietv-0.6.6.zip) | `19e63b8a...` |
-| Codes IPTV | 3.0.6 | [`plugin.video.my.xtream-3.0.6.zip`](addons/plugin.video.my.xtream-3.0.6.zip) | `4af7c595...` |
+| Codes IPTV | 3.0.7 | [`plugin.video.my.xtream-3.0.7.zip`](addons/plugin.video.my.xtream-3.0.7.zip) | `5bacc03a...` |
 | MySkin IPTV v26 Lite | 4.0.0 | [`MySkin_IPTV_v26_Lite.zip`](skins/MySkin_IPTV_v26_Lite.zip) | `96db93a2...` |
 | MyOpenSubtitles | 1.2.0 | [`service.subtitles.myopensubtitles-1.2.0.zip`](subtitles/service.subtitles.myopensubtitles-1.2.0.zip) | `c54e9ba4...` |
 | ResolveURL | 5.1.214 | [`script.module.resolveurl-5.1.214.zip`](modules/script.module.resolveurl-5.1.214.zip) | `57134207...` |
@@ -105,7 +105,16 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - Laroza verifies and remembers permanent domain changes. Saved links keep working across verified changes.
 - The RoyalDrama status displays HTTP 403 before the note about recent items.
 
-### Codes IPTV 3.0.6 — 2026-12-04
+### Codes IPTV 3.0.7 — 2026-12-11
+
+- Fixes the catalog refresh entry leaving Kodi waiting, and always answers Kodi's resolver when playback fails.
+- Looks up the next episode when an episode ends instead of before playback starts; caches series details for 15 minutes.
+- Saves resume points every minute; stopping after 92% counts as watched.
+- Explains empty listings (timeout, refused account, network, invalid response) and does not cache them.
+- Browser User-Agent (configurable) and a live format setting (ts or m3u8).
+- External Arabic translation is off by default for new installations.
+
+### Codes IPTV 3.0.6 — historical notes (2026-12-04)
 
 - Saves the previous video's resume position when switching titles.
 - Defaults to HTTPS for provider addresses entered without a scheme and warns when plain HTTP is used.

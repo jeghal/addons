@@ -1,7 +1,7 @@
 """Build Jeghal's Kodi catalog from the current manual downloads."""
 
 import hashlib
-import shutil
+import re
 import xml.etree.ElementTree as ET
 import zipfile
 from html.parser import HTMLParser
@@ -13,6 +13,8 @@ BASE_URL = "https://jeghal.github.io/addons/"
 REPO_ID = "repository.jeghal.myskin"
 REPO_VERSION = "1.1.0"
 REPO_ZIP = ROOT / "repositories" / f"{REPO_ID}-{REPO_VERSION}.zip"
+# Versioned packages kept per add-on (current one included), in addons/ and kodi/<id>/.
+KEEP_VERSIONS = 3
 SKIN_ID = "skin.myskin"
 ADDON_DOWNLOADS = {
     SKIN_ID: ("skins", "MySkin_IPTV_v26_Lite.zip"),
@@ -36,6 +38,52 @@ class Hrefs(HTMLParser):
 
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def same_text(old, new):
+    """Text equality that ignores CRLF/LF differences (git may normalize them)."""
+    return old.replace(b"\r\n", b"\n") == new.replace(b"\r\n", b"\n")
+
+
+def write_if_changed(target, data, text=False):
+    """Leave unchanged files untouched so their bytes and checksums stay stable."""
+    if target.is_file():
+        old = target.read_bytes()
+        if old == data or (text and same_text(old, data)):
+            return False
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_bytes(data)
+    return True
+
+
+def version_key(version):
+    """Numeric ordering for versions such as 0.4.59 or 3.0.10."""
+    return tuple(int(part) if part.isdigit() else -1 for part in re.split(r"[.\-+~]", version))
+
+
+def prune_versions(folder, addon_id, keep, protected):
+    """Delete older versioned ZIPs (and kodi changelogs) beyond the newest ``keep``."""
+    pattern = re.compile(re.escape(addon_id) + r"-([0-9][0-9A-Za-z.+~-]*)\.zip")
+    packages = sorted(
+        ((version_key(match.group(1)), path, match.group(1))
+         for path in folder.glob(f"{addon_id}-*.zip")
+         if (match := pattern.fullmatch(path.name))),
+        key=lambda row: row[0], reverse=True,
+    )
+    kept = {version for _, _, version in packages[:keep]}
+    removed = []
+    for _, path, version in packages[keep:]:
+        if path in protected:
+            kept.add(version)
+            continue
+        path.unlink()
+        removed.append(path)
+    for changelog in folder.glob("changelog-*.txt"):
+        version = changelog.name[len("changelog-"):-len(".txt")]
+        if version not in kept:
+            changelog.unlink()
+            removed.append(changelog)
+    return removed
 
 
 def current_packages():
@@ -69,7 +117,16 @@ def write_repository_addon():
     </extension>
 </addon>
 '''
-    entry = zipfile.ZipInfo(f"{REPO_ID}/addon.xml")
+    entry_name = f"{REPO_ID}/addon.xml"
+    if REPO_ZIP.is_file():
+        # Recompressing identical content changes bytes with another zlib build.
+        try:
+            with zipfile.ZipFile(REPO_ZIP) as archive:
+                if archive.namelist() == [entry_name] and archive.read(entry_name).decode("utf-8") == manifest:
+                    return
+        except (zipfile.BadZipFile, KeyError, UnicodeError):
+            pass
+    entry = zipfile.ZipInfo(entry_name)
     with zipfile.ZipFile(REPO_ZIP, "w", compression=zipfile.ZIP_DEFLATED) as archive:
         archive.writestr(entry, manifest, compress_type=zipfile.ZIP_DEFLATED)
 
@@ -91,16 +148,15 @@ def publish_addon(archive_path, addon_id, destinations):
         if changelog in archive.namelist():
             assets[PurePosixPath(f"changelog-{version}.txt")] = archive.read(changelog)
 
+    package_bytes = archive_path.read_bytes()
     for destination in destinations:
         folder = destination / addon_id
-        folder.mkdir(parents=True, exist_ok=True)
         package = folder / f"{addon_id}-{version}.zip"
-        shutil.copyfile(archive_path, package)
+        if package.resolve() != archive_path.resolve():
+            write_if_changed(package, package_bytes)
         copies.append(package)
         for relative, data in assets.items():
-            target = folder / relative
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
+            write_if_changed(folder / relative, data, text=relative.suffix.lower() in (".txt", ".md", ".xml"))
     return addon, copies
 
 
@@ -123,14 +179,26 @@ def main():
         path.write_bytes(ET.tostring(index, encoding="utf-8", xml_declaration=True) + b"\n")
         path.with_suffix(".xml.sha256").write_text(digest(path) + "\n", encoding="ascii", newline="\n")
 
+    removed = []
+    for addon_id, path in packages.items():
+        if addon_id == REPO_ID:
+            continue
+        folders = {path.parent} | {ROOT / folder / addon_id for folder, ids in CATALOGS.items() if addon_id in ids}
+        for folder in folders:
+            removed.extend(prune_versions(folder, addon_id, KEEP_VERSIONS, set(tracked)))
+
     sums_path = ROOT / "SHA256SUMS.txt"
     sums = {}
     for line in sums_path.read_text(encoding="utf-8").splitlines():
         if line.strip():
             checksum, relative = line.split(maxsplit=1)
             sums[relative] = checksum
+    for path in removed:
+        sums.pop(path.relative_to(ROOT).as_posix(), None)
     for path in tracked:
         sums[path.relative_to(ROOT).as_posix()] = digest(path)
+    for relative in [name for name in sums if not (ROOT / name).is_file()]:
+        del sums[relative]
     sums_path.write_text("".join(f"{sums[name]}  {name}\n" for name in sorted(sums)), encoding="utf-8", newline="\n")
 
 

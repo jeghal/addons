@@ -9,7 +9,7 @@ Kodi repository for MySkin, MovieTV, Codes IPTV and MyOpenSubtitles, plus manual
 
 If you already installed **Jeghal - MySkin 1.0.0**, check for updates in Kodi. Version 1.1.0 uses the same repository ID and adds the other Jeghal add-ons.
 
-After changing the current manual ZIP linked in a category's `index.html`, run `python tools/publish_jeghal_repository.py` to refresh the Kodi catalog and checksums.
+After changing the current manual ZIP linked in a category's `index.html`, run `python tools/publish_jeghal_repository.py` to refresh the Kodi catalog and checksums. The script keeps the three most recent versions of each add-on and leaves unchanged files untouched.
 
 ## Available packages
 
@@ -23,7 +23,7 @@ After changing the current manual ZIP linked in a category's `index.html`, run `
 | Dépôt ResolveURL pour MovieTV | 1.0.0 | [`repository.movietv.resolveurl-1.0.0.zip`](repositories/repository.movietv.resolveurl-1.0.0.zip) | `8de03d95...` |
 | Repository vStream | 0.0.6 | [`repository.vstream-0.0.6.zip`](repositories/repository.vstream-0.0.6.zip) | `4339c88c...` |
 
-The download pages list the current version. Older versioned ZIPs remain in the repository for rollback and may still be available by direct link. SHA-256 hashes for all retained packages are listed below. ZIP files are grouped in `addons/`, `skins/`, `subtitles/`, `modules/` and `repositories/`.
+The download pages list the current version. The three most recent versions of each add-on are kept for rollback and remain available by direct link; older ZIPs are removed when a new version is published. SHA-256 hashes for all retained packages are listed below. ZIP files are grouped in `addons/`, `skins/`, `subtitles/`, `modules/` and `repositories/`.
 
 ## Manual installation
 
@@ -128,7 +128,7 @@ SHA-256 hashes for every ZIP are published in [`SHA256SUMS.txt`](SHA256SUMS.txt)
 - Original and French title matching, with cached TMDb names and deduplicated results.
 - Full-catalog warmup no longer starts automatically; search and manual refresh remain available.
 - Automated checks: 87 passed, 8 legacy comparisons skipped, no failures. User tested in Kodi.
-- Retained as a rollback package.
+- No longer distributed (only the three most recent versions are kept).
 
 ### MySkin IPTV v26 Lite 4.0.0 — revised 2026-12-04
 

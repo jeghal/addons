@@ -1,15 +1,15 @@
 20f8a6192985dc6fcdee3b1e4d5c8bbf4be5551f374d90231efafd639816676c  addons/plugin.video.movietv-0.6.4.zip
 870690ca0344f91b616fe85c33e034b1fcd38d6d8a77fc0263cddb1a7a71fd75  addons/plugin.video.movietv-0.6.5.zip
 19e63b8a03119bc30f4a606266b2ff9b28b047a29f80f2ad8ef5f1158e5ce2e7  addons/plugin.video.movietv-0.6.6.zip
-4af7c595ddbf630eeaac02680ba5dfb0cbe0bf97b399ac6adf5a87b1f7319f9a  addons/plugin.video.my.xtream-3.0.6.zip
 5bacc03a315d26b4682eed90e3faba23f8fdab12d63e95a19f9dc9f6ac27021b  addons/plugin.video.my.xtream-3.0.7.zip
 e79bb337de32a3d565c1793486fd8800d305d9c58ac8d5ac89d9898501a2f3a8  addons/plugin.video.my.xtream-3.0.8.zip
+7d0caa911a6852e7f8a2adc340066bfae1f592ac52ea12bae67acbd2cf470020  addons/plugin.video.my.xtream-3.0.9.zip
 20f8a6192985dc6fcdee3b1e4d5c8bbf4be5551f374d90231efafd639816676c  kodi/plugin.video.movietv/plugin.video.movietv-0.6.4.zip
 870690ca0344f91b616fe85c33e034b1fcd38d6d8a77fc0263cddb1a7a71fd75  kodi/plugin.video.movietv/plugin.video.movietv-0.6.5.zip
 19e63b8a03119bc30f4a606266b2ff9b28b047a29f80f2ad8ef5f1158e5ce2e7  kodi/plugin.video.movietv/plugin.video.movietv-0.6.6.zip
-4af7c595ddbf630eeaac02680ba5dfb0cbe0bf97b399ac6adf5a87b1f7319f9a  kodi/plugin.video.my.xtream/plugin.video.my.xtream-3.0.6.zip
 5bacc03a315d26b4682eed90e3faba23f8fdab12d63e95a19f9dc9f6ac27021b  kodi/plugin.video.my.xtream/plugin.video.my.xtream-3.0.7.zip
 e79bb337de32a3d565c1793486fd8800d305d9c58ac8d5ac89d9898501a2f3a8  kodi/plugin.video.my.xtream/plugin.video.my.xtream-3.0.8.zip
+7d0caa911a6852e7f8a2adc340066bfae1f592ac52ea12bae67acbd2cf470020  kodi/plugin.video.my.xtream/plugin.video.my.xtream-3.0.9.zip
 7d18f67e5d876856a4bfb2b03dff3cb3f238aa00bcebee86fb4f56a87f9256d8  kodi/repository.jeghal.myskin/repository.jeghal.myskin-1.1.0.zip
 c54e9ba45697d335b7c2463b391c58285839915c6ccc858f95501bd984fd9ac9  kodi/service.subtitles.myopensubtitles/service.subtitles.myopensubtitles-1.2.0.zip
 96db93a23332d9c34d8e75876fed2e3672a6ab523e65eed6de6a86a725cf4783  kodi/skin.myskin/skin.myskin-4.0.0.zip

@@ -1,3 +1,38 @@
+3.0.9 (2026-12-13)
+- New button "Importer mes clés (numéro secret)" (settings, Général), also offered when no account is set: the IPTV account, the TMDb token and the GitHub index key are filled at once from an encrypted file published with the add-on, opened with a 20-digit secret number typed with the remote.
+- Encryption with Python's standard library only (PBKDF2-SHA256, 200,000 rounds; HMAC-SHA256 stream; the file is checked before it is decrypted). A wrong number writes nothing; no key is logged or shown.
+
+3.0.8 (2026-12-12)
+- Optional GitHub catalog index (IPTV Local Indexer), new settings category "Index GitHub": repository, read-only key, key expiry date, preferred version languages, and a button that downloads the index and shows its status.
+- The index is stored in the add-on profile; within an hour no network is used, then only manifest.json is read. GitHub unreachable: the stored copy is used. A refused key or a removed repository never uses it.
+- Search (films, series, global) over the index: titles in every language (TMDb and other titles), one result per work with its versions, preferred language first.
+- "Autres versions (N)" on film and series pages; TMDb guide finds the title by its TMDb ID first.
+- "Nouveautés" from the index (series by first appearance), new "Populaires" lists.
+- Without the index, or when it is unavailable, the provider lists are used as before. The GitHub key never appears in logs or messages.
+- While another screen loads the index, a screen waits 20 seconds at most, then uses the stored copy; the Cancel button stops the loading.
+- "Actualiser les catalogues" and the service start check the index instead of downloading the full provider lists (more than 20 MB) when the index is set.
+- "Nouveautés" and "Populaires" read a small stored list instead of the whole index.
+- Index searches end with "Chercher aussi dans la liste du fournisseur" (titles added since the last index update).
+- Arabic search as in the webOS app: the article and an attached "و" are optional ("صقر و كناريا" finds "صقر وكناريا"), ة/ه and ى/ي are equal.
+- The TMDb read key is no longer built into the add-on: the guide asks for your own key in the settings.
+- Only the 3 newest copies of a damaged history file are kept.
+- Screens no longer hold the whole index in memory (more than 100 MB for a large index): small files are built once per index update, the search reads only the parts of its results, "Autres versions" and the TMDb guide read the parts one at a time (film search: about 36 MB instead of 121 MB).
+- New setting "Nombre d'items populaires".
+- The last 10 searches are offered before the keyboard (setting "Proposer les dernières recherches", local file only).
+- Home-screen rows for MySkin ("Nouveautés", "Populaires") read only the small stored list: no network, no provider list.
+
+3.0.7 (2026-12-11)
+- Fix the "Actualiser les catalogues" entry leaving Kodi waiting: the request is always closed.
+- Playback always answers Kodi's resolver, even after an unexpected error.
+- The next episode is looked up by the service when an episode ends, no longer before playback starts.
+- Series details are cached for 15 minutes (series page, seasons, next episode).
+- Resume points are saved every minute during playback; stopping after 92% counts as watched.
+- Empty listings now explain the provider error (timeout, refused account, network, invalid response) and are not cached.
+- Browser User-Agent for provider requests, configurable in the settings.
+- New setting: live format (ts or m3u8).
+- External Arabic translation is now off by default for new installations.
+- Provider name set to Jeghal; old history files with text resume values are handled.
+
 3.0.6 (2026-12-04)
 - Preserve the previous video's resume point when another playback is requested.
 - Keep malformed catalog responses out of the cache and report response read failures.

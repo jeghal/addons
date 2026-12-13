@@ -217,7 +217,7 @@
             </assets>
         </extension>
     </addon>
-    <addon id="plugin.video.my.xtream" name="Codes IPTV" version="3.0.8" provider-name="Jeghal">
+    <addon id="plugin.video.my.xtream" name="Codes IPTV" version="3.0.9" provider-name="Jeghal">
         <requires>
             <import addon="xbmc.python" version="3.0.0" />
             <import addon="script.module.requests" version="2.25.0" />
@@ -230,7 +230,7 @@
             <summary lang="en_GB">Xtream Codes IPTV Client</summary>
             <description lang="en_GB">Watch Live TV, VOD, and Series from your Xtream Codes IPTV provider.</description>
             <platform>all</platform>
-            <news>3.0.8 : Index GitHub optionnel (IPTV Local Indexer) : recherche dans toutes les langues, autres versions, correspondance TMDb, nouveautés et populaires. Le guide TMDb demande votre propre clé de lecture.</news>
+            <news>3.0.9 : Bouton « Importer mes clés » : compte IPTV, jeton TMDb et clé GitHub remplis en une fois avec votre numéro secret (fichier chiffré). 3.0.8 : Index GitHub optionnel (IPTV Local Indexer) : recherche dans toutes les langues, autres versions, correspondance TMDb, nouveautés et populaires. Le guide TMDb demande votre propre clé de lecture.</news>
             <assets>
                 <icon>icon.png</icon>
                 <fanart>fanart.jpg</fanart>

@@ -1,0 +1,10 @@
+{
+ "format": "my-xtream-keys",
+ "version": 1,
+ "kdf": "pbkdf2-sha256",
+ "iterations": 1000000,
+ "salt": "kO8XdkpsEhm1pl9NR86QaA==",
+ "nonce": "3KwJvE4DnKqEK0Igg+aLkQ==",
+ "data": "1/LuivhNylJdI088TmrIjBgDXn9BxJcMU+LWO2TJl+/0bwlQ+sPm6MulF5BfKlwuaFfrh3HDP2kMlxgc4+RcuTu78+DopnIl0U1qNeWJSLQm0NotqJPhHLpQzp+O859TFdagLnLMbs1RtG6RhkNOxgH6vKY5obJfBp/bDnR7Pc30jhvWJJrFqlAgRoW1MRKKeW7vI2YsSQIFyf+LrL6at/nbKT9IXuc83cUNweqgLEUc0LYi3+7jKKO+KypcNKAlkUlWbFUAXtdTJ1fWrVTAeX0FpsvkGuar5A1OCrtsm05Hr04CqMQoGhkOkH4cLfWHVFqbpEzTwrfmOMbv1ycMN9BLhwvQSogCL5rd3PX3fbGZebXeZOE55jSPoEyRQXHfd1FXIaO1RRvvQ8twDmYv+YVAUkLOa99KvA9Wty7zgAVQkk/0XWXnrighLsOi2h3iuLJyowAjvBmCaKhXlJNI6IKS+L6z8SvuazLbWCDBUROfDWpl9i1P4U8M0M13sXKHaSkwR9J7EE+WjjuHrbtlIEwlwWpia4VVFByEgqV3Gi5YgCNoXX3bFTJQEhXP7qidq7O9J9x//6ZSwTdgRJPe/Md7jRS9TSpx18KRBtnqaSkf66QhRYtcaLrk+BEY4fz/GTTtF3hfIh7Cd3N5Tbbjaa6tlvS7xWMhd3bwduKVb0C/8fByEhJ0pi0V7MtUXyTwdMkdFJL7",
+ "mac": "kyACKmJ/zRawSu827qbtpe/LOC2Ib4SBwGtzw4Xvb1Y="
+}

@@ -1,3 +1,18 @@
+3.2.1 (2026-12-13)
+- Home rows "Nouveautés" and "Populaires" (MySkin 4.0.2) reload by themselves when the index lists are ready: the first time after the keys are set, and after each daily index update. Before, they stayed empty or showed the previous lists until Kodi was restarted.
+- The add-on sets the home window property "xtream_index_generation" (once per index generation); the skin adds it to the rows' links, so a new value makes Kodi load them again.
+
+3.2.0 (2026-12-13)
+- "Nouveautés" and "Populaires" no longer wait for the whole index after its daily update: when GitHub has a new index whose lists are not built yet, they come from the indexer's small movie-top / series-top file (about 57 KB and 43 KB, instead of about 7 MB of parts then reading them). The service is then asked to read the parts in the background.
+- Same lists as before: the file holds Kodi's 220 newest and best-known works of each kind; checked on the real index (180 of 180 lists equal, 0.35 s instead of 7.8 s on a PC). An older index without the file, a damaged file or one holding fewer works: the parts are read as before.
+- manifest.json is read once per screen (it was read twice when the lists came from the parts after the hour).
+
+3.1.0 (2026-12-13)
+- Faster index screens: each work is stored on its own line with a table of positions, so search, "Autres versions" and the TMDb guide read only the works they show, never a whole part (film search 0.65 s -> 0.14 s on a PC with the real index; versions page 0.53 s -> 0.13 s).
+- Provider ids, TMDb ids and category names are kept in a small lookup file; the search data uses Python's own file format (marshal), about three times faster to read than JSON.
+- The network library is loaded only when the network is used (search screen start 0.58 s -> 0.21 s).
+- Once per index update the files are built again (about 8 s on a PC, in the background), using about 23 MB more disk space.
+
 3.0.9 (2026-12-13)
 - New button "Importer mes clés (numéro secret)" (settings, Général), also offered when no account is set: the IPTV account, the TMDb token and the GitHub index key are filled at once from an encrypted file published with the add-on, opened with a 20-digit secret number typed with the remote.
 - Encryption with Python's standard library only (PBKDF2-SHA256, 200,000 rounds; HMAC-SHA256 stream; the file is checked before it is decrypted). A wrong number writes nothing; no key is logged or shown.

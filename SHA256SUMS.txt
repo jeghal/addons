@@ -1,10 +1,10 @@
-f00ba96339adbf615d996f18175b7da34b61790c8cd51ac441a536c5fa8b2414  addons/plugin.video.movietv-0.6.7.zip
+a71da1ac60b4fed5c00c44476d3ea99e9afe2f4f5a3788bdb70dabebd9060e9d  addons/plugin.video.movietv-0.6.10.zip
 f7ac5071373943cf50eb2c3bc7437a1805450a0acdba95bc139700bdacd9a24f  addons/plugin.video.movietv-0.6.8.zip
 226d830143cfb23c0ed8ada2d719144d9d14e0c96d3598c5c111ce19f381a98d  addons/plugin.video.movietv-0.6.9.zip
 949ad975f5de17968612e47cf7d6884be4163b02d672f5f862b1ac0f5864f466  addons/plugin.video.my.xtream-3.1.0.zip
 5a5af4469a4739358284e611bd72512d02d008e6be1cdbd10d808cb23780e223  addons/plugin.video.my.xtream-3.2.0.zip
 f0e3681a60f78313189dff9f313bf905b27704c7d8bff0953881c4e48ed8b0ca  addons/plugin.video.my.xtream-3.2.1.zip
-f00ba96339adbf615d996f18175b7da34b61790c8cd51ac441a536c5fa8b2414  kodi/plugin.video.movietv/plugin.video.movietv-0.6.7.zip
+a71da1ac60b4fed5c00c44476d3ea99e9afe2f4f5a3788bdb70dabebd9060e9d  kodi/plugin.video.movietv/plugin.video.movietv-0.6.10.zip
 f7ac5071373943cf50eb2c3bc7437a1805450a0acdba95bc139700bdacd9a24f  kodi/plugin.video.movietv/plugin.video.movietv-0.6.8.zip
 226d830143cfb23c0ed8ada2d719144d9d14e0c96d3598c5c111ce19f381a98d  kodi/plugin.video.movietv/plugin.video.movietv-0.6.9.zip
 949ad975f5de17968612e47cf7d6884be4163b02d672f5f862b1ac0f5864f466  kodi/plugin.video.my.xtream/plugin.video.my.xtream-3.1.0.zip

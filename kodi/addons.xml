@@ -193,7 +193,7 @@
             <disclaimer lang="zh_TW">Estuary 是 Kodi 預設的佈景主題，移除它可能會造成問題</disclaimer>
         </extension>
     </addon>
-    <addon id="plugin.video.movietv" name="MovieTV" version="0.6.7" provider-name="Jeghal">
+    <addon id="plugin.video.movietv" name="MovieTV" version="0.6.8" provider-name="Jeghal">
         <requires>
             <import addon="xbmc.python" version="3.0.0" />
             <import addon="script.module.beautifulsoup4" version="4.9.3" />
@@ -211,7 +211,7 @@
             <description lang="ar_SA">تصفّح الأقسام والأفلام والمسلسلات والحلقات ومصادر التشغيل من عشرة كتالوجات وBilibili.</description>
             <description lang="fr_FR">Parcourez les catégories, les films, les séries et les sources de lecture de dix catalogues et de Bilibili.</description>
             <platform>all</platform>
-            <news>0.6.7: the empty TMDB key setting no longer writes an error to the Kodi log every 10 seconds.</news>
+            <news>0.6.8: TMDB menus reopen from a local cache, background checks only after recent use, automatic play limited to 45 seconds with progress and cancel, provider check fix.</news>
             <assets>
                 <icon>resources/icon.png</icon>
             </assets>

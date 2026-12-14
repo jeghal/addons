@@ -8,7 +8,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
-from publish_jeghal_repository import CATALOGS, REPO_ID, REPO_ZIP, Hrefs, current_packages
+from publish_jeghal_repository import (
+    CATALOGS, FILE_SOURCE_FOLDERS, REPO_ID, REPO_ZIP, Hrefs, current_packages, file_source_packages,
+)
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_DIRS = ("addons", "skins", "subtitles", "modules", "repositories", "kodi")
@@ -76,21 +78,36 @@ def main() -> int:
             if not version or not source_checksum or entries.get(package) != source_checksum:
                 errors.append(f"{package} differs from the current ZIP. Run tools/publish_jeghal_repository.py")
 
-    # Only the landing page lists downloads, and each ZIP must have a checksum.
+    # The landing page and Kodi file-source listings may link to verified downloads.
     landing = ROOT / "index.html"
     downloads = {ROOT / relative for relative in packaged & entries.keys()}
+    listings = {ROOT / folder / "index.html": set(paths) for folder, paths in file_source_packages(sources).items()}
+    for page in {landing, *listings}:
+        if not page.is_file():
+            errors.append(f"missing file-source page: {page.relative_to(ROOT).as_posix()}")
     for page in ROOT.rglob("*.html"):
         if ".git" in page.parts:
             continue
+        markup = page.read_text(encoding="utf-8")
         parser = Hrefs()
-        parser.feed(page.read_text(encoding="utf-8"))
+        parser.feed(markup)
+        if page == landing and not {f"{folder}/" for folder in FILE_SOURCE_FOLDERS}.issubset(parser.values):
+            errors.append("index.html is missing Kodi folder links")
+        allowed = downloads if page == landing else listings.get(page, set()) & downloads
+        linked = set()
         for link in parser.values:
             suffix = Path(unquote(urlsplit(link).path)).suffix.lower()
-            if suffix == ".xml" or (
-                suffix == ".zip" and (page != landing or local_target(page, link) not in downloads)
-            ):
+            if suffix == ".xml":
                 errors.append(f"unexpected package link in {page.relative_to(ROOT).as_posix()}: {link}")
-        if 'name="robots"' not in page.read_text(encoding="utf-8"):
+            if suffix == ".zip":
+                target = local_target(page, link)
+                if target not in allowed or (page in listings and unquote(link) != target.name):
+                    errors.append(f"unexpected package link in {page.relative_to(ROOT).as_posix()}: {link}")
+                else:
+                    linked.add(target)
+        if page in listings and linked != listings[page]:
+            errors.append(f"file-source packages differ in {page.relative_to(ROOT).as_posix()}")
+        if 'name="robots"' not in markup:
             errors.append(f"page without robots noindex: {page.relative_to(ROOT).as_posix()}")
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8-sig")

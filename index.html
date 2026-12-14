@@ -87,6 +87,9 @@
         footer a:hover { text-decoration: underline; }
         .category { margin: 28px 0 8px; font-size: 18px; color: var(--meta); }
         .download { overflow-wrap: anywhere; max-width: 100%; box-sizing: border-box; }
+        .kodi-folders { margin-top: 16px; }
+        .kodi-folders caption { text-align: left; color: var(--meta); }
+        .kodi-folders tbody { display: flex; flex-wrap: wrap; gap: 0 12px; }
     </style>
 </head>
 <body>
@@ -96,6 +99,16 @@
         <div class="actions">
             <a href="repositories/repository.jeghal.myskin-1.1.0.zip" class="download">Dépôt Kodi Jeghal</a>
         </div>
+        <table class="kodi-folders">
+            <caption>Dossiers pour l’installation depuis Kodi</caption>
+            <tbody>
+                <tr><td><a href="addons/" class="secondary">addons/</a></td></tr>
+                <tr><td><a href="repositories/" class="secondary">repositories/</a></td></tr>
+                <tr><td><a href="skins/" class="secondary">skins/</a></td></tr>
+                <tr><td><a href="subtitles/" class="secondary">subtitles/</a></td></tr>
+                <tr><td><a href="modules/" class="secondary">modules/</a></td></tr>
+            </tbody>
+        </table>
     </header>
 
     <main>

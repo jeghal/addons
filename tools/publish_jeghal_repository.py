@@ -5,8 +5,10 @@ import json
 import re
 import xml.etree.ElementTree as ET
 import zipfile
+from html import escape
 from html.parser import HTMLParser
 from pathlib import Path, PurePosixPath
+from urllib.parse import quote
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,6 +28,13 @@ ADDON_DOWNLOADS = {
 }
 # Version 1.0.0 reads skins/addons.xml. That feed offers the repository update.
 CATALOGS = {"kodi": (REPO_ID, *ADDON_DOWNLOADS), "skins": (REPO_ID, SKIN_ID)}
+FILE_SOURCE_FOLDERS = {
+    "addons": "Extensions vidéo et IPTV",
+    "repositories": "Dépôts Kodi",
+    "skins": "Thèmes",
+    "subtitles": "Sous-titres",
+    "modules": "Modules",
+}
 
 
 class Hrefs(HTMLParser):
@@ -89,7 +98,7 @@ def prune_versions(folder, addon_id, keep, protected):
 
 
 def current_packages():
-    """Current ZIP per add-on, read from tools/current.json (no public listing pages)."""
+    """Read the current ZIP for each add-on from tools/current.json."""
     data = json.loads(CURRENT_FILE.read_text(encoding="utf-8"))
     packages = {}
     for addon_id, (folder, pattern) in ADDON_DOWNLOADS.items():
@@ -102,6 +111,46 @@ def current_packages():
             raise ValueError(f"Missing current ZIP for {addon_id}: {relative}")
         packages[addon_id] = path
     return packages
+
+
+def file_source_packages(packages):
+    sources = {folder: [] for folder in FILE_SOURCE_FOLDERS}
+    for path in packages.values():
+        sources[path.parent.name].append(path)
+    sources["modules"].extend((ROOT / "modules").glob("*.zip"))
+    sources["repositories"].extend(
+        path for path in (ROOT / "repositories").glob("*.zip")
+        if not path.name.startswith(f"{REPO_ID}-")
+    )
+    return {folder: sorted(paths) for folder, paths in sources.items()}
+
+
+def write_file_source_indexes(packages):
+    for folder, paths in file_source_packages(packages).items():
+        title = FILE_SOURCE_FOLDERS[folder]
+        # Kodi compares anchor text to the decoded relative href.
+        rows = "\n".join(
+            f'  <tr><td><a href="{quote(path.name)}">{escape(path.name)}</a></td></tr>'
+            for path in paths
+        )
+        page = f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <title>{title} · Jeghal Kodi Add-ons</title>
+</head>
+<body>
+<h1>{title}</h1>
+<p><a href="../">Retour au dépôt</a></p>
+<table aria-label="Fichiers ZIP">
+{rows}
+</table>
+</body>
+</html>
+'''
+        write_if_changed(ROOT / folder / "index.html", page.encode("utf-8"), text=True)
 
 
 def write_repository_addon():
@@ -205,6 +254,7 @@ def main():
     for relative in [name for name in sums if not (ROOT / name).is_file()]:
         del sums[relative]
     sums_path.write_text("".join(f"{sums[name]}  {name}\n" for name in sorted(sums)), encoding="utf-8", newline="\n")
+    write_file_source_indexes(packages)
 
 
 if __name__ == "__main__":

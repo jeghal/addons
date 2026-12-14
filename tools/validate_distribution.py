@@ -76,14 +76,20 @@ def main() -> int:
             if not version or not source_checksum or entries.get(package) != source_checksum:
                 errors.append(f"{package} differs from the current ZIP. Run tools/publish_jeghal_repository.py")
 
-    # Public pages must not list packages: the repository is personal.
+    # Only the landing page lists downloads, and each ZIP must have a checksum.
+    landing = ROOT / "index.html"
+    downloads = {ROOT / relative for relative in packaged & entries.keys()}
     for page in ROOT.rglob("*.html"):
         if ".git" in page.parts:
             continue
         parser = Hrefs()
         parser.feed(page.read_text(encoding="utf-8"))
-        if any(urlsplit(link).path.lower().endswith((".zip", ".xml")) for link in parser.values):
-            errors.append(f"public page links to packages: {page.relative_to(ROOT).as_posix()}")
+        for link in parser.values:
+            suffix = Path(unquote(urlsplit(link).path)).suffix.lower()
+            if suffix == ".xml" or (
+                suffix == ".zip" and (page != landing or local_target(page, link) not in downloads)
+            ):
+                errors.append(f"unexpected package link in {page.relative_to(ROOT).as_posix()}: {link}")
         if 'name="robots"' not in page.read_text(encoding="utf-8"):
             errors.append(f"page without robots noindex: {page.relative_to(ROOT).as_posix()}")
 

@@ -1,3 +1,30 @@
+3.2.5 (2026-12-19)
+Review of 3.2.3 (Codex), each finding checked in the code first.
+- Film pages read their TMDb id from a new small file (provider id -> TMDb id, sorted records, binary search): 0.3 ms and 130 KB instead of loading the whole lookup (0.36 s and 23 MB on a PC with the real index, much slower on a small Android box). Any failure there, low memory included, leaves the provider's id and never stops the page.
+- Index files of an older format (3.2.3 kept version 1 works files until a screen rebuilt them) are built again by the check itself, like a daily update. Checked on this PC: Kodi's stored lookup was still version 1.
+- A file that cannot be written (full storage) stops the build before the manifest, the status or the removal of the previous generation: the last good index stays.
+- Damaged files are rebuilt under the check lock, after checking again that they still need it: two screens, or a screen and the background service, no longer write the same temporary files.
+- Cancel is asked between stored parts and while downloading, also during a rebuild after the check; Kodi closing stops the index too.
+- A damaged lookup never gives another work: "Autres versions" checks that the work holds the provider id.
+- TMDb guide: the provider fallback skips provider works whose TMDb id is of the other kind (TMDb film #344607 never opens the provider film that is TMDb series #344607, not even by title).
+- Episodes of a provider series that TMDb has as a film lose the film's TMDb and IMDb ids (list, next episode, history); an episode keeps its own id otherwise. A film that TMDb has as a series loses the provider IMDb id too.
+- Every playback (films, episodes, next episode, history entries saved before 3.2.3) uses the ids checked by the index; category listings drop other-kind ids.
+- Kodi 19 (older metadata path) keeps the TMDb and IMDb ids; Python 3.6 and 3.7 builds of Kodi can start the add-on (cached_property, ISO dates, time_ns); artwork addresses holding a user name or password are refused.
+- Tests: test_review_325.py (18 tests).
+
+3.2.4 (2026-12-19)
+- Fix: film details pages open again. 3.2.3 registered the film details route on its new index helper instead of the page itself, so every film (categories, search, recent additions, TMDb guide) failed with a TypeError before showing its page.
+- A new test dispatches every route the add-on knows and checks that its handler takes the router's two arguments; it fails on 3.2.3.
+
+3.2.3 (2026-12-19)
+- TMDb guide: a TMDb work the index links to a provider work of the other kind (manifest "tmdb_kinds") opens that work in its own list. TMDb film #1182647 "Adel Emam: Egyptian Memory" is a provider series: the guide lists the series versions instead of searching the provider films by title. By TMDb id only, never by title, and only after the works of the same kind: TMDb film #211634 ("Joda") never opens the provider film "Le Mystère Daval", which is TMDb series #211634.
+- Film details page: the index's TMDb id replaces the provider's (the indexer checked it; the provider's may be deleted on TMDb or belong to another film), for Kodi's information and the subtitle add-ons. A film that TMDb has as a series keeps no TMDb id. Read from the stored files only (no network, no part, no rebuild; about 0.05 s on a PC); without the index, or for a film it does not know, the provider's id stays.
+- The lookup files keep the other-kind ids apart (works files version 2): they are built again once after the update (about 6 s on a PC with the real index, in the background like a daily update).
+- Checked on the real index of 2026-12-19 (29 films and 78 series linked to the other kind): the guide's film #1182647 finds provider series "Adel Emam"; the film "Le Mystère Daval" gets no TMDb film id; "Love of Siam" keeps #56295.
+
+3.2.2 (2026-12-19)
+- The index manifest's "tmdb_kinds" is read: a provider film whose TMDb record is a series (or the reverse) keeps its titles, but its TMDb id is never used as an id of its own kind. TMDb film #344607 and TMDb series #344607 are different works, so the TMDb guide no longer opens that provider film for TMDb film #344607.
+
 3.2.1 (2026-12-13)
 - Home rows "Nouveautés" and "Populaires" (MySkin 4.0.2) reload by themselves when the index lists are ready: the first time after the keys are set, and after each daily index update. Before, they stayed empty or showed the previous lists until Kodi was restarted.
 - The add-on sets the home window property "xtream_index_generation" (once per index generation); the skin adds it to the rows' links, so a new value makes Kodi load them again.

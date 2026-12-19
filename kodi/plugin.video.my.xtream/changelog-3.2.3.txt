@@ -1,3 +1,21 @@
+3.2.3 (2026-12-19)
+- TMDb guide: a TMDb work the index links to a provider work of the other kind (manifest "tmdb_kinds") opens that work in its own list. TMDb film #1182647 "Adel Emam: Egyptian Memory" is a provider series: the guide lists the series versions instead of searching the provider films by title. By TMDb id only, never by title, and only after the works of the same kind: TMDb film #211634 ("Joda") never opens the provider film "Le Mystère Daval", which is TMDb series #211634.
+- Film details page: the index's TMDb id replaces the provider's (the indexer checked it; the provider's may be deleted on TMDb or belong to another film), for Kodi's information and the subtitle add-ons. A film that TMDb has as a series keeps no TMDb id. Read from the stored files only (no network, no part, no rebuild; about 0.05 s on a PC); without the index, or for a film it does not know, the provider's id stays.
+- The lookup files keep the other-kind ids apart (works files version 2): they are built again once after the update (about 6 s on a PC with the real index, in the background like a daily update).
+- Checked on the real index of 2026-12-19 (29 films and 78 series linked to the other kind): the guide's film #1182647 finds provider series "Adel Emam"; the film "Le Mystère Daval" gets no TMDb film id; "Love of Siam" keeps #56295.
+
+3.2.2 (2026-12-19)
+- The index manifest's "tmdb_kinds" is read: a provider film whose TMDb record is a series (or the reverse) keeps its titles, but its TMDb id is never used as an id of its own kind. TMDb film #344607 and TMDb series #344607 are different works, so the TMDb guide no longer opens that provider film for TMDb film #344607.
+
+3.2.1 (2026-12-13)
+- Home rows "Nouveautés" and "Populaires" (MySkin 4.0.2) reload by themselves when the index lists are ready: the first time after the keys are set, and after each daily index update. Before, they stayed empty or showed the previous lists until Kodi was restarted.
+- The add-on sets the home window property "xtream_index_generation" (once per index generation); the skin adds it to the rows' links, so a new value makes Kodi load them again.
+
+3.2.0 (2026-12-13)
+- "Nouveautés" and "Populaires" no longer wait for the whole index after its daily update: when GitHub has a new index whose lists are not built yet, they come from the indexer's small movie-top / series-top file (about 57 KB and 43 KB, instead of about 7 MB of parts then reading them). The service is then asked to read the parts in the background.
+- Same lists as before: the file holds Kodi's 220 newest and best-known works of each kind; checked on the real index (180 of 180 lists equal, 0.35 s instead of 7.8 s on a PC). An older index without the file, a damaged file or one holding fewer works: the parts are read as before.
+- manifest.json is read once per screen (it was read twice when the lists came from the parts after the hour).
+
 3.1.0 (2026-12-13)
 - Faster index screens: each work is stored on its own line with a table of positions, so search, "Autres versions" and the TMDb guide read only the works they show, never a whole part (film search 0.65 s -> 0.14 s on a PC with the real index; versions page 0.53 s -> 0.13 s).
 - Provider ids, TMDb ids and category names are kept in a small lookup file; the search data uses Python's own file format (marshal), about three times faster to read than JSON.
